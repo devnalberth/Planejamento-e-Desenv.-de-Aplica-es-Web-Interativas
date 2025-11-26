@@ -31,59 +31,64 @@
     </style>
   </head>
   <body>
-    <div class="board row g-4">
-      <div class="col-lg-6">
-        <section class="section-hero text-dark h-100">
-          <p class="badge bg-dark text-uppercase">Laboratório • DOM + Algoritmos</p>
-          <h1 class="fw-bold display-6">Ordenando valores em tempo real</h1>
-          <p class="lead">
-            Adicione inteiros, experimente diferentes algoritmos e visualize o resultado com poucos cliques.
-          </p>
-          <ul class="mb-0">
-            <li>Enter adiciona rapidamente novos números.</li>
-            <li>Use “Misturar” para gerar cenários de teste.</li>
-            <li>Lista dinâmica com descrição para leitores de tela.</li>
-          </ul>
-        </section>
+    <div class="container py-5">
+      <!-- Header Section: Centered, no orange card -->
+      <div class="text-center mb-5">
+        <p class="badge bg-warning text-dark text-uppercase mb-2">Laboratório • DOM + Algoritmos</p>
+        <h1 class="fw-bold display-4 mb-3">Ordenando Valores</h1>
+        <p class="lead text-muted mx-auto" style="max-width: 600px;">
+          Adicione inteiros, experimente diferentes algoritmos e visualize o resultado com poucos cliques.
+        </p>
+        <ul class="list-inline text-muted small mt-3">
+          <li class="list-inline-item">• Enter adiciona valores</li>
+          <li class="list-inline-item">• Misturar gera testes</li>
+          <li class="list-inline-item">• Acessível para leitores de tela</li>
+        </ul>
       </div>
 
-      <div class="col-lg-6">
-        <main class="glass-card p-4 h-100">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <div>
-              <h2 class="h4 mb-1">Painel de controle</h2>
-              <p class="text-muted mb-0">Total de itens: <span id="totalItens">0</span></p>
+      <!-- Control Panel: Centered and Wider -->
+      <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-9">
+          <main class="glass-card p-4 p-md-5">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h2 class="h4 mb-1">Painel de Controle</h2>
+                <p class="text-muted mb-0">Total de itens: <span id="totalItens">0</span></p>
+              </div>
+              <span id="badgeMetodo" class="badge bg-primary badge-pill">Bubble Sort ativo</span>
             </div>
-            <span id="badgeMetodo" class="badge bg-primary badge-pill">Bubble Sort ativo</span>
-          </div>
 
-          <form class="row gy-3" onsubmit="event.preventDefault(); add();">
-            <div class="col-sm-6">
-              <label for="valor" class="form-label">Valor inteiro</label>
-              <input type="number" class="form-control form-control-lg" id="valor" aria-describedby="valorHelp" required />
-              <small id="valorHelp" class="text-muted">Ex.: 8, 13, -2…</small>
-            </div>
-            <div class="col-sm-6">
-              <label for="metodo" class="form-label">Algoritmo</label>
-              <select class="form-select form-select-lg" id="metodo" onchange="atualizaBadge()">
-                <option value="bubble" selected>Bubble Sort</option>
-                <option value="selection">Selection Sort</option>
-                <option value="quick">Quick Sort</option>
-              </select>
-            </div>
-            <div class="col-12 d-flex flex-wrap gap-3">
-              <button class="btn btn-primary btn-pill" type="submit">Adicionar</button>
-              <button class="btn btn-success btn-pill" type="button" onclick="ordenar()">Ordenar</button>
-              <button class="btn btn-outline-secondary btn-pill" type="button" onclick="misturar()">Misturar</button>
-            </div>
-          </form>
+            <form class="row gy-3" onsubmit="event.preventDefault(); add();">
+              <div class="col-md-4">
+                <label for="valor" class="form-label">Valor inteiro</label>
+                <input type="number" class="form-control form-control-lg" id="valor" aria-describedby="valorHelp" required />
+                <small id="valorHelp" class="text-muted">Ex.: 8, 13, -2…</small>
+              </div>
+              <div class="col-md-4">
+                <label for="metodo" class="form-label">Algoritmo</label>
+                <select class="form-select form-select-lg" id="metodo" onchange="atualizaBadge()">
+                  <option value="bubble" selected>Bubble Sort</option>
+                  <option value="selection">Selection Sort</option>
+                  <option value="quick">Quick Sort</option>
+                </select>
+              </div>
+              <div class="col-md-4 d-flex align-items-end">
+                 <button class="btn btn-primary btn-pill w-100 btn-lg" type="submit">Adicionar</button>
+              </div>
+              
+              <div class="col-12 d-flex flex-wrap gap-2 mt-4 pt-3 border-top">
+                <button class="btn btn-success btn-pill px-4" type="button" onclick="ordenar()">Ordenar</button>
+                <button class="btn btn-outline-secondary btn-pill px-4" type="button" onclick="misturar()">Misturar</button>
+              </div>
+            </form>
 
-          <div class="mt-4 list-wrapper">
-            <p class="fw-semibold">Valores inseridos</p>
-            <p class="text-muted" id="mensagemVazia">Nenhum valor ainda. Adicione pelo menos dois números para testar.</p>
-            <ul id="valores" class="list-group list-animated" aria-live="polite"></ul>
-          </div>
-        </main>
+            <div class="mt-5 list-wrapper">
+              <p class="fw-semibold mb-3">Valores inseridos</p>
+              <p class="text-muted" id="mensagemVazia">Nenhum valor ainda. Adicione pelo menos dois números para testar.</p>
+              <ul id="valores" class="list-group list-animated" aria-live="polite"></ul>
+            </div>
+          </main>
+        </div>
       </div>
     </div>
 
