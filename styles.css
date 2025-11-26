@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-bg: #fff8ed;
+  --color-bg-alt: #f0f4ff;
+  --color-primary: #ffb100;
+  --color-primary-dark: #ff8c42;
+  --color-secondary: #4f46e5;
+  --color-accent: #1abc9c;
+  --color-card: #ffffff;
+  --color-text: #2f2f2f;
+  --shadow-soft: 0 12px 30px rgba(15, 23, 42, 0.12);
+  --radius: 18px;
+  --transition: 250ms ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--color-text);
+}
+
+main {
+  width: 100%;
+}
+
+.section-hero {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 40%, #ffde89 100%);
+  color: #1d1500;
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.btn-pill {
+  border-radius: 999px;
+  padding-inline: 1.5rem;
+}
+
+.badge-pill {
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+}
+
+.list-animated li {
+  transition: transform var(--transition), background-color var(--transition);
+}
+
+.list-animated li:hover {
+  transform: translateX(4px);
+  background-color: rgba(79, 70, 229, 0.08);
+}
+
+.card-recipe {
+  width: 100%;
+  max-width: 320px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  border: none;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card-recipe:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+}
+
+.card-recipe img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: rgba(79, 70, 229, 0.08);
+  color: var(--color-secondary);
+  border-radius: 999px;
+  padding: 0.2rem 0.8rem;
+  font-size: 0.75rem;
+}
+
+.user-card {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  border: none;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.user-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.2);
+}
+
+.skeleton {
+  background: linear-gradient(-90deg, #e8edf5 0%, #f5f7fb 50%, #e8edf5 100%);
+  background-size: 400% 400%;
+  animation: pulse 1.4s ease infinite;
+  border-radius: 12px;
+}
+
+@keyframes pulse {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

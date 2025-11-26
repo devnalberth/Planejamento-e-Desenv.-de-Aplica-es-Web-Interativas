@@ -8,22 +8,122 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
     />
+    <link rel="stylesheet" href="./styles.css" />
     <style>
       body {
-        background-color: #fdf2d2;
+        background: radial-gradient(circle at top, #fff5dc, #ffe8b1, #fffaf0);
+        min-height: 100vh;
+        padding: 2rem 0 5rem;
       }
-      .card img {
-        height: 160px;
-        object-fit: cover;
+      .hero-recipes {
+        background-image: url('https://images.unsplash.com/photo-1504753793650-d4a2b783c15e?auto=format&fit=crop&w=1600&q=60');
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-soft);
+      }
+      .hero-recipes::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, rgba(10, 10, 10, 0.75), rgba(10, 10, 10, 0.35));
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+      .recipes-wrapper {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+      .catalog-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.25rem;
+        align-items: stretch;
+      }
+      @media (max-width: 992px) {
+        .catalog-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        .catalog-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .divider {
+        width: 80px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+        margin: 0 auto 1.5rem;
+        border-radius: 999px;
+      }
+      .card-recipe {
+        border: none;
+        overflow: hidden;
+        position: relative;
+        width: 100%;
+      }
+      .card-recipe::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.95) 65%, #ffffff 100%);
+        pointer-events: none;
+      }
+      .card-recipe .card-body {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        position: relative;
+        z-index: 1;
+      }
+      .card-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        margin-bottom: 0.75rem;
+      }
+      .rating {
+        color: #facc15;
+        font-size: 0.9rem;
+      }
+      .card-recipe button {
+        margin-top: auto;
+      }
+      .btn-ghost {
+        border: 1px solid rgba(0, 0, 0, 0.15);
       }
     </style>
   </head>
   <body onload="preencheCatalogo()">
-    <div class="container-fluid bg-warning min-vh-100 py-5">
-      <div class="container">
-        <h1 class="mb-4">Catálogo de Receitas</h1>
-        <div id="pnlCatalogo" class="d-flex flex-wrap" style="gap: 1.5rem"></div>
+    <div class="recipes-wrapper">
+      <section class="hero-recipes text-white p-5 mb-5 mx-auto" style="max-width: 960px;">
+        <div class="hero-content col-lg-7">
+          <p class="badge bg-warning text-dark text-uppercase">Chef Lab</p>
+          <h1 class="display-5 fw-bold">Catálogo de Receitas Criativas</h1>
+          <p class="lead">
+            Inspirações doces e salgadas com ingredientes acessíveis. Explore os cartões abaixo e descubra novas combinações.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <span class="tag-chip bg-light text-dark">+10 receitas autorais</span>
+            <span class="tag-chip bg-light text-dark">Atualizado semanalmente</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="text-center mb-5 px-3">
+        <div class="divider"></div>
+        <h2 class="fw-semibold text-uppercase tracking-wide">Receitas em destaque</h2>
+        <p class="text-muted mb-0">Clique em "Ver detalhes" para copiar os ingredientes rapidamente.</p>
       </div>
+
+      <div id="pnlCatalogo" class="catalog-grid"></div>
     </div>
 
     <script>
@@ -34,7 +134,11 @@
             'https://images.unsplash.com/photo-1506354666786-959d6d497f1a?auto=format&fit=crop&w=600&q=60',
           preparo:
             'Deixe a couve-flor picada. Adicione os ingredientes e refogue bem. Adicione sal, tampe a panela e deixe cozinhar.',
-          ingredientes: ['Arroz', 'Couve-flor', 'Cebola média', 'Azeite']
+          ingredientes: ['Arroz', 'Couve-flor', 'Cebola média', 'Azeite'],
+          tempo: '25 min',
+          porcoes: 'Serve 4',
+          categoria: 'Low carb',
+          avaliacao: 4.8
         },
         {
           titulo: 'Bolo de Café',
@@ -42,7 +146,11 @@
             'https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?auto=format&fit=crop&w=600&q=60',
           preparo:
             'Bata o açúcar, as gemas e o café. Adicione farinha e chocolate e mexa bem. Bata as claras e junte à mistura.',
-          ingredientes: ['Farinha de trigo', 'Açúcar', 'Café coado', 'Chocolate em pó', 'Ovos']
+          ingredientes: ['Farinha de trigo', 'Açúcar', 'Café coado', 'Chocolate em pó', 'Ovos'],
+          tempo: '50 min',
+          porcoes: 'Serve 8',
+          categoria: 'Confeitaria',
+          avaliacao: 4.9
         },
         {
           titulo: 'Coxinha de Brigadeiro',
@@ -50,29 +158,58 @@
             'https://images.unsplash.com/photo-1483695028939-5bb13f8648b0?auto=format&fit=crop&w=600&q=60',
           preparo:
             'Junte o leite condensado, chocolate em pó e manteiga. Aqueça no fogo baixo. Envolva os morangos e passe no granulado.',
-          ingredientes: ['Leite condensado', 'Chocolate em pó', 'Manteiga', 'Morango', 'Chocolate granulado']
+          ingredientes: ['Leite condensado', 'Chocolate em pó', 'Manteiga', 'Morango', 'Chocolate granulado'],
+          tempo: '35 min',
+          porcoes: 'Serve 20',
+          categoria: 'Doce',
+          avaliacao: 4.7
         }
       ];
 
       const getListaIngredientes = (receita) => {
         const itens = receita.ingredientes
-          .map((ingrediente) => `<li>${ingrediente}</li>`)
+          .map((ingrediente) => `<li class="d-flex align-items-center gap-2"><span class="badge bg-light text-dark">•</span>${ingrediente}</li>`)
           .reduce((acc, item) => acc + item, '');
-        return `<ul>${itens}</ul>`;
+        return `<ul class="list-unstyled mb-3">${itens}</ul>`;
+      };
+
+      const getRatingStars = (nota) => {
+        const fullStars = Math.floor(nota);
+        const halfStar = nota - fullStars >= 0.5;
+        let stars = '★'.repeat(fullStars);
+        if (halfStar) stars += '☆';
+        while (stars.length < 5) stars += '☆';
+        return stars;
       };
 
       const getCard = (receita) => `
-        <div class="card shadow border-0" style="width: 250px;">
+        <article class="card card-recipe h-100">
           <img src="${receita.imagem}" class="card-img-top" alt="Imagem da receita ${receita.titulo}" />
           <div class="card-body">
+            <div class="card-meta">
+              <span class="badge bg-light text-dark">${receita.categoria}</span>
+              <span class="rating" aria-label="Avaliação ${receita.avaliacao}">${getRatingStars(receita.avaliacao)}</span>
+            </div>
+            <div class="d-flex gap-2 text-muted small mb-2">
+              <span>⏱️ ${receita.tempo}</span>
+              <span>•</span>
+              <span>🍽️ ${receita.porcoes}</span>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              ${receita.ingredientes
+                .slice(0, 2)
+                .map((ing) => `<span class="tag-chip">${ing}</span>`)
+                .reduce((acc, chip) => acc + chip, '')}
+            </div>
             <h5 class="card-title">${receita.titulo}</h5>
-            <div class="card-text">
-              ${getListaIngredientes(receita)}
-              <hr />
-              ${receita.preparo}
+            <p class="card-text small text-muted">${receita.preparo}</p>
+            ${getListaIngredientes(receita)}
+            <div class="d-flex gap-2">
+              <button class="btn btn-dark flex-grow-1">Copiar receita</button>
+              <button class="btn btn-light btn-ghost" aria-label="Salvar receita">★</button>
             </div>
           </div>
-        </div>
+        </article>
       `;
 
       const preencheCatalogo = () => {

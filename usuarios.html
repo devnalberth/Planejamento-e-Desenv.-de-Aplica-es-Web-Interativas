@@ -8,65 +8,164 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
     />
+    <link rel="stylesheet" href="./styles.css" />
     <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
     <style>
       body {
         min-height: 100vh;
+        background: linear-gradient(135deg, #fff4d8 0%, #ffe1a8 40%, #ffd3a1 100%);
+        padding: 3rem 0;
       }
-      .card img {
-        height: 220px;
+      .toolbar {
+        gap: 1rem;
+      }
+      .user-card img {
+        height: 240px;
         object-fit: cover;
+        border-radius: 14px;
       }
     </style>
   </head>
-  <body class="container bg-warning py-5">
-    <h1 class="mb-1">Usuários de Teste via REST</h1>
-    <p class="text-muted mb-4">
-      Os usuários deste exemplo são fornecidos gratuitamente pela API de testes
-      <a href="https://reqres.in" target="_blank" rel="noopener">reqres.in</a>.
-    </p>
+  <body>
+    <div class="container" id="usuariosApp">
+      <header class="section-hero text-dark mb-5">
+        <p class="badge bg-dark text-uppercase">REST • VUE JS</p>
+        <h1 class="display-6 fw-bold">Usuários de Teste via REST</h1>
+        <p class="lead mb-0">
+          Dados reais fornecidos pela <a class="text-decoration-none text-dark fw-semibold" href="https://reqres.in" target="_blank" rel="noopener">reqres.in</a>.
+          Incluímos filtros, estados de carregamento e tratamento de erros para demonstrar uma interface moderna.
+        </p>
+      </header>
 
-    <div id="usuarios" class="container-fluid">
-      <div class="row">
-        <div
-          class="col-lg-4 col-md-6"
-          v-for="(user, index) in users"
-          :key="index"
-        >
-          <div class="card p-2 m-3">
-            <img :src="user.avatar" class="card-img-top" :alt="user.first_name" />
-            <div class="card-body">
-              <h5 class="card-title">{{ user.first_name }} {{ user.last_name }}</h5>
-              <p class="card-text">{{ user.email }}</p>
-            </div>
+      <section class="glass-card p-4 mb-4" aria-live="polite">
+        <div class="row toolbar align-items-center">
+          <div class="col-md-6">
+            <label for="search" class="form-label">Buscar por nome</label>
+            <input
+              type="search"
+              id="search"
+              class="form-control form-control-lg"
+              placeholder="Digite parte do nome"
+              v-model="searchTerm"
+            />
+          </div>
+          <div class="col-md-3">
+            <p class="form-label">Última atualização</p>
+            <p class="mb-0 fw-semibold">{{ lastUpdated || '—' }}</p>
+          </div>
+          <div class="col-md-3 d-flex gap-2 flex-wrap">
+            <button class="btn btn-primary flex-grow-1" @click="loadUsers" :disabled="isLoading">
+              {{ isLoading ? 'Atualizando...' : 'Atualizar' }}
+            </button>
+            <button class="btn btn-outline-dark flex-grow-1" @click="clearSearch" :disabled="!searchTerm">
+              Limpar filtro
+            </button>
           </div>
         </div>
-      </div>
+      </section>
+
+      <section class="glass-card p-4">
+        <div v-if="errorMessage" class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+          <div>
+            <strong>Ops!</strong> {{ errorMessage }}
+          </div>
+          <button class="btn btn-sm btn-outline-light" @click="loadUsers">Tentar novamente</button>
+        </div>
+
+        <p v-if="!errorMessage" class="text-muted">
+          Exibindo {{ filteredUsers.length }} usuários de {{ users.length }}
+        </p>
+
+        <div class="row">
+          <template v-if="isLoading">
+            <div class="col-lg-4 col-md-6 mb-4" v-for="index in 6" :key="`skeleton-${index}`">
+              <div class="p-3 skeleton" style="height: 380px;"></div>
+            </div>
+          </template>
+
+          <template v-else>
+            <p v-if="filteredUsers.length === 0" class="text-center py-5">Nenhum usuário corresponde ao filtro.</p>
+            <div
+              class="col-lg-4 col-md-6 mb-4"
+              v-for="user in filteredUsers"
+              :key="user.id"
+            >
+              <article class="card user-card h-100">
+                <div class="p-3">
+                  <img :src="user.avatar" class="img-fluid w-100" :alt="`Foto de ${user.first_name}`" />
+                </div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="card-title mb-0">{{ user.first_name }} {{ user.last_name }}</h5>
+                    <span class="badge bg-warning text-dark">ID {{ user.id }}</span>
+                  </div>
+                  <p class="card-text text-muted">{{ user.email }}</p>
+                  <button class="btn btn-outline-primary w-100" @click="copyEmail(user.email)">Copiar e-mail</button>
+                </div>
+              </article>
+            </div>
+          </template>
+        </div>
+      </section>
     </div>
 
     <script>
       const app = new Vue({
-        el: '#usuarios',
+        el: '#usuariosApp',
         data() {
           return {
-            users: []
+            users: [],
+            searchTerm: '',
+            isLoading: false,
+            errorMessage: '',
+            lastUpdated: ''
           };
+        },
+        computed: {
+          filteredUsers() {
+            if (!this.searchTerm) return this.users;
+            return this.users.filter((user) =>
+              `${user.first_name} ${user.last_name}`
+                .toLowerCase()
+                .includes(this.searchTerm.toLowerCase())
+            );
+          }
         },
         mounted() {
           this.loadUsers();
         },
         methods: {
           async loadUsers() {
+            this.isLoading = true;
+            this.errorMessage = '';
             try {
               const response = await fetch('https://reqres.in/api/users?per_page=10', {
                 headers: {
                   'x-api-key': 'reqres-free-v1'
                 }
               });
+              if (!response.ok) throw new Error('Não foi possível obter os usuários.');
               const data = await response.json();
               this.users = data.data;
+              this.lastUpdated = new Date().toLocaleTimeString('pt-BR', {
+                hour: '2-digit',
+                minute: '2-digit'
+              });
             } catch (error) {
-              console.error('Erro ao carregar usuários', error);
+              this.errorMessage = error.message || 'Erro desconhecido.';
+            } finally {
+              this.isLoading = false;
+            }
+          },
+          clearSearch() {
+            this.searchTerm = '';
+          },
+          async copyEmail(email) {
+            try {
+              await navigator.clipboard.writeText(email);
+              alert(`E-mail ${email} copiado!`);
+            } catch (error) {
+              console.error('Falha ao copiar', error);
             }
           }
         }
